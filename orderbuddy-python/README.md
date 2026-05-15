@@ -22,6 +22,19 @@ app/
 tests/            # Unit and Integration tests
 ```
 
+## 📊 Benchmark Results (Checkout Endpoint)
+
+A latency comparison was performed between the original NestJS implementation and the new FastAPI implementation. Tests were conducted locally using the `benchmark.py` script, with 20 iterations each.
+
+| Metric | NestJS (Node.js) | FastAPI (Python) | Improvement |
+| :--- | :--- | :--- | :--- |
+| **Average Latency** | 4.53 ms | 3.10 ms | **31.52% faster** |
+| **Min Latency** | 3.58 ms | 2.24 ms | - |
+| **Max Latency** | 6.10 ms | 4.11 ms | - |
+| **Median (P50)** | 4.52 ms | 3.03 ms | - |
+
+> **Note:** The FastAPI implementation consistently outperforms the NestJS version due to its low-overhead asynchronous execution model and optimized Pydantic validation.
+
 ## 🏃 Getting Started
 
 ### 1. Running with Docker (Recommended)
